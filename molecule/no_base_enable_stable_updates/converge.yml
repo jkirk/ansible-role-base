@@ -1,0 +1,12 @@
+---
+- name: Converge
+  hosts: all
+  become: true
+  vars:
+    base_enable_stable_updates: false
+    base_apt_transport: 'http'
+    # Set base_ntp_enable: false because docker/podman can not start systemd services
+    base_ntp_enable: false
+
+  roles:
+    - role: jkirk.base

@@ -1,0 +1,21 @@
+# {{ ansible_managed }}
+Types: deb
+URIs: {{ base_apt_transport }}://deb.debian.org/debian
+Suites: {{ ansible_distribution_release }}{% if base_enable_stable_updates %} {{ ansible_distribution_release }}-updates{% endif +%}
+Components: main contrib non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.pgp
+
+Types: deb
+URIs: {{ base_apt_transport }}://deb.debian.org/debian-security
+Suites: {{ ansible_distribution_release }}-security
+Components: main contrib non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.pgp
+{% if base_enable_backports %}
+
+Types: deb deb-src
+URIs: {{ base_apt_transport }}://deb.debian.org/debian
+Suites: {{ ansible_distribution_release}}-backports
+Components: main contrib non-free-firmware
+Enabled: yes
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+{% endif %}{# base_enable_backports #}

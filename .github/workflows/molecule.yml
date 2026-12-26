@@ -21,7 +21,7 @@ jobs:
 
     strategy:
       matrix:
-        control: [bookworm, trixie, podman]
+        control: [bookworm, trixie, podman-aee]
         include:
           - control: bookworm
             python_version: "3.11.2"
@@ -29,9 +29,9 @@ jobs:
           - control: trixie
             python_version: "3.13.5"
             ansible_core: "2.19.4"
-          - control: podman
+          - control: podman-aee
             python_version: "3.11.2"
-            ansible_core: "2.14.18"
+            ansible_core: "2.16.14"
         target_distro:
           - debian11
           - debian12

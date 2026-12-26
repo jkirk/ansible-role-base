@@ -35,7 +35,7 @@ base_ntp_enable: true
 # Set the ntp package to be installed (e.g. chrony or systemd-timesyncd).
 # If no ntp package should be installed set an empty string (base_ntp_package: '')
 #
-base_ntp_package: "ntp"
+base_ntp_package: "chrony"
 
 # Allow NTP client access from the given list of networks
 # We allow NTP client access from localhost by default so Prometheus node_exporter can access the NTP server.
